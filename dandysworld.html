@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evolução das Atualizações — Dandy's World (2024–2026)</title>
+  <style>
+    :root {
+      --bg-main: #0f0d1a;
+      --bg-card: #19162b;
+      --bg-card-hover: #211d38;
+      --bg-pill: #252042;
+      --text-main: #f4f2ff;
+      --text-muted: #b5afd4;
+      --accent-yellow: #ffd166;
+      --accent-purple: #9b5de5;
+      --accent-cyan: #00bbf9;
+      --accent-coral: #ff6b6b;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, rgba(155, 93, 229, 0.16), transparent 40%),
+                  radial-gradient(circle at 10% 25%, rgba(0, 187, 249, 0.12), transparent 35%),
+                  var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Cabeçalho */
+    header {
+      background: linear-gradient(135deg, rgba(25, 22, 43, 0.96), rgba(38, 24, 68, 0.96));
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-yellow);
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    nav a:hover {
+      background: var(--accent-purple);
+      border-color: var(--accent-purple);
+      transform: translateY(-1px);
+    }
+
+    /* Hero / Banner */
+    .hero {
+      max-width: 1160px;
+      margin: 32px auto 12px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(0, 187, 249, 0.15);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 187, 249, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .hero-content h2 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero-content h2 span {
+      color: var(--accent-yellow);
+    }
+
+    .hero-content p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.2rem;
+      color: var(--accent-yellow);
+    }
+
+    .stat-box span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .hero-media {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-caption {
+      padding: 14px 18px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Seções de Ano */
+    main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 24px 56px;
+    }
+
+    .era-section {
+      margin-top: 48px;
+    }
+
+    .era-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--border-subtle);
+    }
+
+    .era-header h2 {
+      font-size: 1.65rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dot-2024 { color: var(--accent-cyan); }
+    .dot-2025 { color: var(--accent-yellow); }
+    .dot-2026 { color: var(--accent-coral); }
+
+    .era-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Galeria Visual por Época */
+    .era-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .gallery-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-card p {
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Cards de Atualizações */
+    .updates-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 20px;
+    }
+
+    .update-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .update-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(155, 93, 229, 0.45);
+      transform: translateY(-3px);
+    }
+
+    .update-card.featured {
+      grid-column: 1 / -1;
+      border-color: rgba(255, 209, 102, 0.45);
+      background: linear-gradient(145deg, rgba(35, 29, 66, 0.95), rgba(22, 19, 41, 0.98));
+    }
+
+    .update-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .version-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(155, 93, 229, 0.22);
+      color: #d8b4fe;
+    }
+
+    .update-card.featured .version-tag {
+      background: rgba(255, 209, 102, 0.22);
+      color: var(--accent-yellow);
+    }
+
+    .date-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .update-card h3 {
+      font-size: 1.15rem;
+      color: var(--text-main);
+    }
+
+    .update-card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .update-card li strong {
+      color: var(--text-main);
+    }
+
+    /* Rodapé */
+    footer {
+      background: #090711;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 36px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-info h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--accent-yellow);
+    }
+
+    .footer-info p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 720px;
+    }
+
+    .back-to-top {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--bg-pill);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-to-top:hover {
+      background: var(--accent-cyan);
+      color: #08121c;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content h2 {
+        font-size: 1.6rem;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .updates-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body id="topo">
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-tag">Arquivo Cronológico Completo</span>
+        <h1>Evolução das Atualizações — Dandy's World</h1>
+      </div>
+      <nav aria-label="Navegação por ano">
+        <a href="#ano-2024">2024 • O Alpha</a>
+        <a href="#ano-2025">2025 • Eventos &amp; Reworks</a>
+        <a href="#ano-2026">2026 • Novos Modos &amp; v1.0</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">Junho de 2024 → Novembro de 2026</span>
+      <h2>Do início do <span>Alpha</span> ao lançamento da <span>Versão 1.0</span></h2>
+      <p>
+        Acompanhe todas as fases e mudanças de Dandy's World sem cortes: novos Toons e Twisteds,
+        eventos sazonais, reformulações de mapas e sistemas, colaborações, *Duo Machines* e o modo
+        *The Labs* com a chegada da Versão 1.0.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <strong>3 Anos</strong>
+          <span>De evolução contínua</span>
+        </div>
+        <div class="stat-box">
+          <strong>Alpha → 1.0</strong>
+          <span>Transição oficial</span>
+        </div>
+        <div class="stat-box">
+          <strong>100%</strong>
+          <span>Sem pular atualizações</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <img
+        src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1000&q=80"
+        alt="Iluminação neon e estética retrô de arcade representando a evolução dos jogos"
+        onerror="this.src='https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1000&q=80'"
+      />
+      <div class="media-caption">
+        Linha do tempo completa das atualizações, mecânicas, eventos e personagens de Dandy's World.
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- 2024 -->
+    <section id="ano-2024" class="era-section">
+      <div class="era-header">
+        <h2><span class="dot-2024">●</span> 2024: O Início do Alpha</h2>
+        <p class="era-subtitle">Base do jogo, primeiros Toons, mapas iniciais, Skins Vintage e Modo RP</p>
+      </div>
+
+      <div class="era-gallery">
+        <div class="gallery-card">
+          <img
+            src="tati.jpg"
+            alt="Jogadores em ambiente de jogo multiplayer com iluminação colorida"
+            onerror="this.style.display='none'"
+          />
+          <p><strong>Fundação (2024):</strong> Estreia do Alpha com 13 Toons iniciais, Trinkets, andares originais e o Modo Roleplay.</p>
+        </div>
+        <div class="gallery-card">
+          <img
+            src="tick.jpg"
+            alt="Luzes roxas e azuis evocando ambientes noturnos e quartos temáticos"
+            onerror="this.style.display='none'"
+          />
+          <p><strong>Novos Cenários:</strong> Expansão de mapas como <em>Astro's Room</em>, andar da Vee, <em>Gift Shop</em>, <em>Diner</em> e <em>Warehouse</em>.</p>
+        </div>
+      </div>
+
+      <div class="updates-list">
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.1.0 + Hotfix 1</span>
+            <span class="date-label">14 de junho de 2024</span>
+          </div>
+          <h3>Lançamento Oficial e Base do Jogo</h3>
+          <ul>
+            <li><strong>Toons Iniciais (13):</strong> Poppy, Boxten, Shrimpo, Toodles, Rodger, Brightney, Razzle &amp; Dazzle, Goob, Scraps, Pebble, Astro, Vee e Dandy (exclusivo de desenvolvedores/admin).</li>
+            <li><strong>Conteúdo Base:</strong> Twisteds correspondentes, sistema de Trinkets, itens de chão, andares originais, skins <em>Vintage</em> (100% de Maestria) e Modo Roleplay (RP).</li>
+            <li><strong>Hotfix 1:</strong> Redução do tempo de atenção de Twisteds Comuns e Incomuns após perderem o jogador de vista.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.2.0</span>
+            <span class="date-label">12 de julho de 2024</span>
+          </div>
+          <h3>Toon Wave 1 / Atualização da Shelly</h3>
+          <ul>
+            <li><strong>Novos Toons &amp; Twisteds:</strong> Shelly (Main Character), Flutter, Teagan e Tisha.</li>
+            <li><strong>Novidades:</strong> Novos Trinkets, skins <em>Vintage</em> dos novos personagens, adição do mapa <em>Astro's Room</em> e mecânica de <em>Skill Checks</em> dourados.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.3.0</span>
+            <span class="date-label">14 de agosto de 2024</span>
+          </div>
+          <h3>Novos Toons, Twisteds e Mapas</h3>
+          <ul>
+            <li><strong>Novos Toons &amp; Twisteds:</strong> Sprout (Main Character), Cosmo, Finn e Glisten.</li>
+            <li><strong>Novidades:</strong> Adição de novos mapas temáticos (incluindo o andar da Vee e mapas adicionais), novos Trinkets e expansões nos diálogos do elevador.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.4.0</span>
+            <span class="date-label">28 de setembro de 2024</span>
+          </div>
+          <h3>Atualização de Skins &amp; Gigi</h3>
+          <ul>
+            <li><strong>Novo Toon &amp; Twisted:</strong> Gigi (com habilidade de gerar itens aleatórios).</li>
+            <li><strong>Sistemas &amp; Loja:</strong> Primeira grande atualização de skins com <em>Skin Tickets</em>, pacote <em>Star-Time</em> (para os Mains) e mapa <em>Gift Shop</em>.</li>
+            <li><strong>Novos Trinkets:</strong> <em>Water Cooler</em>, <em>Megaphone</em>, <em>Cardboard Armor</em> e <em>Lucky Coin</em>.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.5.0</span>
+            <span class="date-label">Dezembro de 2024</span>
+          </div>
+          <h3>Atualização Menor de Looey &amp; Connie</h3>
+          <ul>
+            <li><strong>Novos Toons &amp; Twisteds:</strong> Connie (fantasma com invisibilidade) e Looey (balão que ganha velocidade ao perder corações).</li>
+            <li><strong>Mapas &amp; Visual:</strong> Adição dos mapas <em>Diner</em> e <em>Warehouse</em>, andar temático da Shelly e novas animações de corrida e piscar.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2025 -->
+    <section id="ano-2025" class="era-section">
+      <div class="era-header">
+        <h2><span class="dot-2025">●</span> 2025: Eventos Sazonais, Reworks e Novos Sistemas</h2>
+        <p class="era-subtitle">Eventos de Natal, Páscoa e Halloween, Lethal Dyle, Stickers, Care Bears e melhorias de IA</p>
+      </div>
+
+      <div class="era-gallery">
+        <div class="gallery-card">
+          <img
+            src="tuta.jpg"
+            alt="Luzes festivas e decoração de evento sazonal"
+            onerror="this.style.display='none'"
+          />
+          <p><strong>Eventos Sazonais:</strong> Chegada dos eventos de Natal, Páscoa e Halloween com Toons limitados, moedas temáticas e skins.</p>
+        </div>
+        <div class="gallery-card">
+          <img
+            src="stat.jpg"
+            alt="Setup gamer iluminado simbolizando melhorias de jogabilidade e sistemas"
+            onerror="this.style.display='none'"
+          />
+          <p><strong>Qualidade de Vida &amp; IA:</strong> Loadouts de Trinkets, novo <em>pathfinding</em> dos Twisteds, Stickers, menu pré-jogo de 45s e <em>Matchmaking</em>.</p>
+        </div>
+      </div>
+
+      <div class="updates-list">
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.6.1 a 0.6.3</span>
+            <span class="date-label">10 a 22 de janeiro de 2025</span>
+          </div>
+          <h3>Evento de Natal 2024</h3>
+          <ul>
+            <li><strong>Novos Toons &amp; Twisteds (Limitados):</strong> Bobette (Main de Natal), Ginger, Rudie e Coal.</li>
+            <li><strong>Evento:</strong> Moeda <em>Ornaments</em>, lobby natalino, andar temático e Trinkets exclusivos (<em>Coal</em>, <em>Festive Lights</em>, <em>Peppermint Icing</em> e <em>Toy Kit</em>).</li>
+            <li><strong>Patches (0.6.2 / 0.6.3):</strong> Botão "X" para remover Trinkets individuais, contagem regressiva de habilidades no RP, fundos especiais na pesquisa (Mains, Lethals e Eventos) e ajuste nos ganhos de <em>Ornaments</em>.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Patch de Qualidade de Vida</span>
+            <span class="date-label">Fevereiro / Março de 2025</span>
+          </div>
+          <h3>Pós-Natal e Melhorias de Sistema</h3>
+          <ul>
+            <li><strong>Remoção do Natal:</strong> Conteúdo natalino removido da loja (itens obtidos continuaram utilizáveis).</li>
+            <li><strong>Novidades:</strong> Loadouts salvos de Trinkets, barra de busca na loja de Skins/UGC, TV dentro do elevador exibindo Maestria e sinais para console, além de novo algoritmo de <em>pathfinding</em> dos Twisteds.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Atualização de 1º de Abril</span>
+            <span class="date-label">3 de abril de 2025</span>
+          </div>
+          <h3>Chegada da Yatta e Reworks</h3>
+          <ul>
+            <li><strong>Novo Toon &amp; Twisted:</strong> Yatta (piñata que solta doces).</li>
+            <li><strong>Reworks &amp; Remasterizações:</strong> Novos modelos/animações para Pebble e Twisted Pebble; rework em <em>Crafty Grapple</em> da Scraps (puxar até máquinas); reformulação dos mapas da Shelly, <em>Warehouse</em> e <em>Gift Shop</em>.</li>
+            <li><strong>Itens &amp; Diálogos:</strong> Mais de 170 diálogos no elevador; <em>Enigma Candy</em> trocado por <em>Jawbreaker</em>; adição de <em>Stamina Candy</em> e <em>Extraction Speed Candy</em>.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.8.x</span>
+            <span class="date-label">Abril a 9 de maio de 2025</span>
+          </div>
+          <h3>Evento de Páscoa 2025</h3>
+          <ul>
+            <li><strong>Novos Toons &amp; Twisteds (Limitados):</strong> Bassie (Main de Páscoa), Cocoa, Eggson e Flyte.</li>
+            <li><strong>Conteúdo:</strong> Mapa <em>Spring Boutique</em>, moeda de evento, skins sazonais (como <em>Lilac Haunting Connie</em> e <em>Served Eggy Pebble</em>) e correção no rastro de luz durante os <em>Blackouts</em>.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.9.1 a 0.9.5</span>
+            <span class="date-label">23 a 28 de maio de 2025</span>
+          </div>
+          <h3>Atualização Menor do Blot</h3>
+          <ul>
+            <li><strong>Novo Toon &amp; Twisted:</strong> Blot (mímico que invoca o chamariz <em>Blot Jr.</em> usando Tapes).</li>
+            <li><strong>Patches:</strong> Custo de Tapes exibido no ícone da habilidade do Blot, melhoria na colisão do <em>Blot Jr.</em>, hitboxes estendidas contra exploiters e Quadro de Changelog no lobby (v0.9.5).</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.10.1</span>
+            <span class="date-label">3 de julho de 2025</span>
+          </div>
+          <h3>Atualização Menor Show-Time</h3>
+          <ul>
+            <li><strong>Cosméticos &amp; Modelos:</strong> Pacote cosmético <em>Show-Time</em> e modelos otimizados para Razzle &amp; Dazzle.</li>
+            <li><strong>Balanceamento:</strong> <em>Tea Time</em> da Teagan reduzido de 100 para 75 Tapes; <em>Camera Hijack</em> da Vee passou a destacar as 2 máquinas inacabadas mais próximas; recarga de <em>Mic Check</em> reduzida de 60s para 50s.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.11.1</span>
+            <span class="date-label">8 de agosto de 2025</span>
+          </div>
+          <h3>Stickers, Brusha &amp; Dyle</h3>
+          <ul>
+            <li><strong>Novos Personagens:</strong> Toon/Twisted Brusha e estreia do Lethal Twisted <strong>Dyle</strong> (com loja própria substituindo a área de UGC, aba de Skins movida para lá e andar exclusivo do Dyle).</li>
+            <li><strong>Mapas &amp; Sistemas:</strong> Andar variante do Sprout (andares 11+), sistema de <strong>Stickers</strong> e opção de "Fofoca" (<em>Gossip</em>) nas lojas do Dandy e do Dyle.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.12.x</span>
+            <span class="date-label">Setembro / Outubro de 2025</span>
+          </div>
+          <h3>Colaboração Care Bears (Ursinhos Carinhosos)</h3>
+          <ul>
+            <li><strong>Collab:</strong> Parceria especial com <em>Care Bears</em> trazendo skins temáticas e recompensas exclusivas.</li>
+            <li><strong>Otimizações &amp; Pré-Jogo:</strong> Menu pré-partida reformulado (compra de itens como Bandage e Valve com Ichor, botão <em>Ready Up</em> e timer de 15s para 45s), redesign leve no Astro (shorts pretos), Gamepass de 3x rodas de Stickers e reformulação das <em>Treadmill Machines</em>.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.13.1 a 0.13.14</span>
+            <span class="date-label">10 de outubro a 18 de novembro de 2025</span>
+          </div>
+          <h3>Evento de Halloween 2025 &amp; Matchmaking</h3>
+          <ul>
+            <li><strong>Novos Toons &amp; Twisteds (Limitados):</strong> Gourdy Holloway (Main de Halloween), Eclipse, Soulvester e Ribecca.</li>
+            <li><strong>Evento &amp; Sistemas:</strong> Moeda de Abóboras, fins de semana de 2x Abóboras, levas semanais de skins de Halloween (v0.13.8 / 0.13.9) e melhoria no <em>Matchmaking</em> (v0.13.14).</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.14.x</span>
+            <span class="date-label">Novembro e Dezembro de 2025</span>
+          </div>
+          <h3>Otimizações e Retorno do Natal</h3>
+          <ul>
+            <li><strong>Novembro (v0.14.1):</strong> Otimização visual e de animações para 6 Toons.</li>
+            <li><strong>Dezembro:</strong> Retorno do Evento de Natal (12 de dezembro) com os Toons de inverno, novas skins e atualizações nas animações de TV de Bobette e Coal.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2026 -->
+    <section id="ano-2026" class="era-section">
+      <div class="era-header">
+        <h2><span class="dot-2026">●</span> 2026: Novos Modos, Duo Machines e Lançamento 1.0</h2>
+        <p class="era-subtitle">Expansão de mecânicas, Toon of the Week, Duo Machines e o salto para a Versão 1.0</p>
+      </div>
+
+      <div class="era-gallery">
+        <div class="gallery-card">
+          <img
+            src="tatitu.jpg"
+            alt="Circuito e tecnologia avançada simbolizando o modo The Labs e a Versão 1.0"
+            onerror="this.style.display='none'"
+          />
+          <p><strong>The Labs &amp; Versão 1.0:</strong> Modo com 11 andares comandados por Dessa, novos Lethals (Dessa e Dioda), moeda <em>Ambrosia</em> e <em>Lab Cards</em>.</p>
+        </div>
+        <div class="gallery-card">
+          <img
+            src="tuti.jpg"
+            alt="Estante de biblioteca evocando o novo Library Floor adicionado em 2026"
+            onerror="this.style.display='none'"
+          />
+          <p><strong>Novos Andares &amp; Máquinas:</strong> <em>Library Floor</em>, variantes de <em>Art</em> e <em>Aquatic Floor</em>, <em>Duo Machines</em> e <em>Toon of the Week</em>.</p>
+        </div>
+      </div>
+
+      <div class="updates-list">
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.14.12</span>
+            <span class="date-label">16 de janeiro de 2026</span>
+          </div>
+          <h3>Patch de Stickers</h3>
+          <ul>
+            <li><strong>Comunicação:</strong> Stickers passaram a surgir no canto superior direito da tela durante as partidas (sem depender da linha de visão), roda expandida de 6 para 8 espaços, segunda roda gratuita e 19 novos stickers de texto.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.15.1</span>
+            <span class="date-label">30 de janeiro / 11 de fevereiro de 2026</span>
+          </div>
+          <h3>3 Otimizações &amp; Balanceamento</h3>
+          <ul>
+            <li><strong>Otimizações:</strong> Novos modelos/animações para Brightney, Goob e Scraps (e seus Twisteds), com as skins <em>Cozy Lighting Brightney</em>, <em>Neapolitan Goob</em> e <em>Rainbow Sherbet Scraps</em>.</li>
+            <li><strong>Mecânicas:</strong> Máximo de Twisteds por andar subiu de 6 para 8 em grupos (mantido em 6 no Solo em 11/02), sem Twisteds duplicados no mesmo andar, contador de perseguição e reformulação do evento <em>Ichor Leak</em> (<em>Slow I</em> e efeito visual na tela).</li>
+            <li><strong>Mapas:</strong> Variantes de <em>Art Floor</em> e <em>Aquatic Floor</em>; <em>Diner</em> e <em>Greenhouse</em> liberados desde o Andar 1.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.16.1</span>
+            <span class="date-label">27 de fevereiro de 2026</span>
+          </div>
+          <h3>Chegada do Squirm &amp; Biblioteca</h3>
+          <ul>
+            <li><strong>Novo Toon &amp; Twisted:</strong> Squirm (com skin <em>Vintage Squirm</em>).</li>
+            <li><strong>Mapas &amp; Medalhas:</strong> Novo andar <em>Library Floor</em> (Biblioteca), rework no <em>Gift Shop</em> e novas medalhas de conquista (<em>Speed Walker</em>, <em>Hissy Hit</em>, <em>Center of Attention</em>, etc.).</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.17.1</span>
+            <span class="date-label">20 de março a 24 de abril de 2026</span>
+          </div>
+          <h3>Evento de Páscoa 2026</h3>
+          <ul>
+            <li><strong>Retorno &amp; Novidades:</strong> Retorno de Bassie, Cocoa, Eggson e Flyte, mais de 30 novas skins de Páscoa, pacote <em>Spring-Time</em> e evento de andar <em>Spring Fever</em>.</li>
+            <li><strong>Reworks:</strong> Twisted Bassie passou a invocar vinhas com espinhos em perseguições; Twisted Cocoa ganhou salto sobre obstáculos; <em>Bonbon</em> da Cocoa aumentou de 5s para 10s e <em>Fixer Upper!</em> do Eggson subiu de 10% para 20%.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.18.1 a 0.20.x</span>
+            <span class="date-label">Maio de 2026</span>
+          </div>
+          <h3>Toon of the Week &amp; Duo Machines</h3>
+          <ul>
+            <li><strong>Toon of the Week (0.18.1):</strong> Destaque semanal com missões e recompensas exclusivas, começando pelo Sprout (skins <em>Chef Sprout</em> e <em>Golden Berry Sprout</em>, vídeo de lore no quarto do Sprout e IA da Twisted Sprout interagindo com pôsteres e Twisted Cosmo).</li>
+            <li><strong>Reformulação de Máquinas:</strong> Chegada das <strong>Duo Machines</strong> (máquinas em dupla), ajuste na taxa de máquinas por número de jogadores, luzes amarelas indicando uso e 14 novas medalhas.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.21.1</span>
+            <span class="date-label">22 de maio de 2026</span>
+          </div>
+          <h3>Retorno Care Bears Collab</h3>
+          <ul>
+            <li><strong>Novas Skins &amp; Quests:</strong> Skins <em>Share Bear Cosmo</em>, <em>Wish Bear Gigi</em> e <em>Tenderheart Bear Sprout</em>, com 3 missões para liberar 1 skin grátis e habilitar a compra das outras duas.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-top">
+            <span class="version-tag">Alpha 0.22.1</span>
+            <span class="date-label">Junho de 2026</span>
+          </div>
+          <h3>Semana do Finn</h3>
+          <ul>
+            <li><strong>Atualizações do Finn:</strong> Skins <em>Golden Fishbowl</em>, <em>Reef Explorer</em> e <em>Swimmy Finn</em>; buff em <em>Reel In</em> (de 33% para 35% de velocidade); rework no Trinket <em>Fishing Rod</em> (destaca todas as máquinas por 5s no início do andar).</li>
+            <li><strong>Mapa &amp; Twisted:</strong> Twisted Finn passou a ter <em>Twisted Barnaby</em> nadando em poças de Ichor, máquinas <em>Swimmy Barnaby</em>, novo vídeo de lore no <em>Aquatic Floor</em> e resgate de códigos movido para um computador interativo no lobby.</li>
+          </ul>
+        </article>
+
+        <article class="update-card featured">
+          <div class="update-top">
+            <span class="version-tag">Versão 1.0 + Patch 1.0.5</span>
+            <span class="date-label">20 e 24 de novembro de 2026</span>
+          </div>
+          <h3>Lançamento Completo / Fim do Alpha</h3>
+          <ul>
+            <li><strong>Novo Modo de Jogo (The Labs):</strong> Modo alternativo com 11 novos andares comandados pela coordenadora <strong>Dessa</strong> (desbloqueado ao concluir o tutorial <em>Dandy's Buds</em> ou sobreviver a um andar com Twisted Dandy). Inclui Main Twisteds e Lethals desde os primeiros andares, modificadores nos Twisteds a partir do Andar 2 e cartas antes de cada andar.</li>
+            <li><strong>Novos Lethals, Moeda e Cartas:</strong> Dois novos Lethal Twisteds (<strong>Dessa</strong> e <strong>Dioda</strong>), moeda <strong>Ambrosia</strong>, 3 novos Trinkets (como <em>Missing Piece</em>, reduzindo a escuridão nos Blackouts) e sistema permanente de <strong>Lab Cards</strong> (4 espaços desbloqueáveis no menu <em>Loadout</em>).</li>
+            <li><strong>Rework nos Lethals &amp; Trinkets:</strong> Twisted Dandy persegue quem tem mais Tapes e arranca pôsteres; Twisted Dyle sabota máquinas (reduzindo extração e Skill Check em 30%) e acelera o <em>Panic Mode</em> em 2x. <em>Dandy's Plush</em> e <em>Train Whistle</em> foram reformulados.</li>
+            <li><strong>Rework Completo de Interface e Gameplay:</strong> HUD reconstruída, barra de estamina dividida por estrelas, zumbido baixo nas máquinas para facilitar a localização, olhos brilhantes dos Twisteds ativos o tempo todo, espectador interativo (anda pelo mapa e dá +5% de regeneração de estamina aos aliados próximos) e desafios no Modo Roleplay permitindo jogar como Dandy e Dyle.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-info">
+        <h4>Dandy's World — Linha do Tempo das Atualizações</h4>
+        <p>
+          Página informativa não oficial criada para reunir a evolução completa das atualizações de
+          Dandy's World (2024–2026). Todos os nomes, personagens, modos e referências pertencem aos
+          seus respectivos criadores. todos os direitos reservados.
+          site criado por Chloe.
+        </p>
+      </div>
+      <a href="#topo" class="back-to-top">↑ Voltar ao topo</a>
+    </div>
+  </footer>
+</body>
+</html>
